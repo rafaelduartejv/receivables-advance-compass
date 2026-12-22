@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AntecipacoesRouteImport } from './routes/antecipacoes'
+import { Route as AtividadeRouteImport } from './routes/atividade'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as IntegracoesRouteImport } from './routes/integracoes'
+import { Route as RecebiveisRouteImport } from './routes/recebiveis'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AntecipacoesRoute = AntecipacoesRouteImport.update({
+  id: '/antecipacoes',
+  path: '/antecipacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtividadeRoute = AtividadeRouteImport.update({
+  id: '/atividade',
+  path: '/atividade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegracoesRoute = IntegracoesRouteImport.update({
+  id: '/integracoes',
+  path: '/integracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecebiveisRoute = RecebiveisRouteImport.update({
+  id: '/recebiveis',
+  path: '/recebiveis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/antecipacoes': typeof AntecipacoesRoute
+  '/atividade': typeof AtividadeRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/integracoes': typeof IntegracoesRoute
+  '/recebiveis': typeof RecebiveisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/antecipacoes': typeof AntecipacoesRoute
+  '/atividade': typeof AtividadeRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/integracoes': typeof IntegracoesRoute
+  '/recebiveis': typeof RecebiveisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/antecipacoes': typeof AntecipacoesRoute
+  '/atividade': typeof AtividadeRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/integracoes': typeof IntegracoesRoute
+  '/recebiveis': typeof RecebiveisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/antecipacoes'
+    | '/atividade'
+    | '/configuracoes'
+    | '/integracoes'
+    | '/recebiveis'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/antecipacoes'
+    | '/atividade'
+    | '/configuracoes'
+    | '/integracoes'
+    | '/recebiveis'
+  id:
+    | '__root__'
+    | '/'
+    | '/antecipacoes'
+    | '/atividade'
+    | '/configuracoes'
+    | '/integracoes'
+    | '/recebiveis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AntecipacoesRoute: typeof AntecipacoesRoute
+  AtividadeRoute: typeof AtividadeRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
+  IntegracoesRoute: typeof IntegracoesRoute
+  RecebiveisRoute: typeof RecebiveisRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/antecipacoes': {
+      id: '/antecipacoes'
+      path: '/antecipacoes'
+      fullPath: '/antecipacoes'
+      preLoaderRoute: typeof AntecipacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atividade': {
+      id: '/atividade'
+      path: '/atividade'
+      fullPath: '/atividade'
+      preLoaderRoute: typeof AtividadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integracoes': {
+      id: '/integracoes'
+      path: '/integracoes'
+      fullPath: '/integracoes'
+      preLoaderRoute: typeof IntegracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recebiveis': {
+      id: '/recebiveis'
+      path: '/recebiveis'
+      fullPath: '/recebiveis'
+      preLoaderRoute: typeof RecebiveisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AntecipacoesRoute: AntecipacoesRoute,
+  AtividadeRoute: AtividadeRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
+  IntegracoesRoute: IntegracoesRoute,
+  RecebiveisRoute: RecebiveisRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

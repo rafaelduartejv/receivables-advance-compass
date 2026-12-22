@@ -1,0 +1,6 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { CircleCheck, Code2, FileCheck2 } from 'lucide-react';
+import { PageHeading, useWorkspace } from '@/components/platform/workspace';
+import { pageHead } from '@/lib/demo';
+export const Route = createFileRoute('/atividade')({ head: () => pageHead('Logs de atividade'), component: Activity });
+function Activity() { const { services, operations } = useWorkspace(); return <><PageHeading title="Cada etapa, à vista." subtitle="Confira as configurações e solicitações presentes na sessão demonstrativa."/><section className="panel"><div className="panel-heading"><h2>Atividade da demonstração</h2><span className="subtle-badge">SEM CHAMADAS EXTERNAS</span></div>{services.map(s => <div className="activity-row" key={s.id}><span className="service-icon"><Code2 size={19}/></span><div><strong>Configuração de integração · {s.name}</strong><p>{s.protocol} · {s.operation} · Nenhum serviço foi chamado.</p></div><CircleCheck size={18}/></div>)}{operations.map(o => <div className="activity-row" key={o.id}><span className="service-icon"><FileCheck2 size={19}/></span><div><strong>Solicitação · {o.id}</strong><p>{o.company} · {o.status} · Registro demonstrativo</p></div><CircleCheck size={18}/></div>)}</section></>; }

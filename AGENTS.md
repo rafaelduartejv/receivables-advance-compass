@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack Start file routes and a shared React workspace context for the demonstration; no browser storage or external calls until Lovable Cloud is available, to avoid presenting temporary data as persisted.
+- Keep payload mapping in a client-safe, independently tested module; never execute arbitrary user-supplied code for transformations.
