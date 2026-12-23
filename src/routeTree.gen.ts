@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AntecipacoesRouteImport } from './routes/antecipacoes'
 import { Route as AtividadeRouteImport } from './routes/atividade'
+import { Route as CadastrosRouteImport } from './routes/cadastros'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as IntegracoesRouteImport } from './routes/integracoes'
 import { Route as RecebiveisRouteImport } from './routes/recebiveis'
@@ -29,6 +30,11 @@ const AntecipacoesRoute = AntecipacoesRouteImport.update({
 const AtividadeRoute = AtividadeRouteImport.update({
   id: '/atividade',
   path: '/atividade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastrosRoute = CadastrosRouteImport.update({
+  id: '/cadastros',
+  path: '/cadastros',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/antecipacoes': typeof AntecipacoesRoute
   '/atividade': typeof AtividadeRoute
+  '/cadastros': typeof CadastrosRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/integracoes': typeof IntegracoesRoute
   '/recebiveis': typeof RecebiveisRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/antecipacoes': typeof AntecipacoesRoute
   '/atividade': typeof AtividadeRoute
+  '/cadastros': typeof CadastrosRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/integracoes': typeof IntegracoesRoute
   '/recebiveis': typeof RecebiveisRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/antecipacoes': typeof AntecipacoesRoute
   '/atividade': typeof AtividadeRoute
+  '/cadastros': typeof CadastrosRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/integracoes': typeof IntegracoesRoute
   '/recebiveis': typeof RecebiveisRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/antecipacoes'
     | '/atividade'
+    | '/cadastros'
     | '/configuracoes'
     | '/integracoes'
     | '/recebiveis'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/antecipacoes'
     | '/atividade'
+    | '/cadastros'
     | '/configuracoes'
     | '/integracoes'
     | '/recebiveis'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/antecipacoes'
     | '/atividade'
+    | '/cadastros'
     | '/configuracoes'
     | '/integracoes'
     | '/recebiveis'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AntecipacoesRoute: typeof AntecipacoesRoute
   AtividadeRoute: typeof AtividadeRoute
+  CadastrosRoute: typeof CadastrosRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
   IntegracoesRoute: typeof IntegracoesRoute
   RecebiveisRoute: typeof RecebiveisRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/atividade'
       fullPath: '/atividade'
       preLoaderRoute: typeof AtividadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastros': {
+      id: '/cadastros'
+      path: '/cadastros'
+      fullPath: '/cadastros'
+      preLoaderRoute: typeof CadastrosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/configuracoes': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AntecipacoesRoute: AntecipacoesRoute,
   AtividadeRoute: AtividadeRoute,
+  CadastrosRoute: CadastrosRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
   IntegracoesRoute: IntegracoesRoute,
   RecebiveisRoute: RecebiveisRoute,

@@ -6,3 +6,4 @@
 - [ ] Levantar funções de sacado, cedente, gestor e administrador.
 - [ ] Cadastros demonstrativos desses perfis; contas reais aguardam Lovable Cloud.
 - [ ] Aplicar o nome Fluxia em toda a plataforma.
+- [ ] Permitir ao administrador escolher percentual total, taxa mensal proporcional ou proposta externa.
