@@ -11,11 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AntecipacoesRouteImport } from './routes/antecipacoes'
+import { Route as AtendimentoRouteImport } from './routes/atendimento'
 import { Route as AtividadeRouteImport } from './routes/atividade'
+import { Route as CadastroContaRouteImport } from './routes/cadastro-conta'
 import { Route as CadastrosRouteImport } from './routes/cadastros'
+import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as IntegracoesRouteImport } from './routes/integracoes'
 import { Route as RecebiveisRouteImport } from './routes/recebiveis'
+import { Route as UsuariosRouteImport } from './routes/usuarios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,14 +31,29 @@ const AntecipacoesRoute = AntecipacoesRouteImport.update({
   path: '/antecipacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtendimentoRoute = AtendimentoRouteImport.update({
+  id: '/atendimento',
+  path: '/atendimento',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AtividadeRoute = AtividadeRouteImport.update({
   id: '/atividade',
   path: '/atividade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CadastroContaRoute = CadastroContaRouteImport.update({
+  id: '/cadastro-conta',
+  path: '/cadastro-conta',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CadastrosRoute = CadastrosRouteImport.update({
   id: '/cadastros',
   path: '/cadastros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
@@ -52,73 +71,106 @@ const RecebiveisRoute = RecebiveisRouteImport.update({
   path: '/recebiveis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsuariosRoute = UsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/antecipacoes': typeof AntecipacoesRoute
+  '/atendimento': typeof AtendimentoRoute
   '/atividade': typeof AtividadeRoute
+  '/cadastro-conta': typeof CadastroContaRoute
   '/cadastros': typeof CadastrosRoute
+  '/chat': typeof ChatRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/integracoes': typeof IntegracoesRoute
   '/recebiveis': typeof RecebiveisRoute
+  '/usuarios': typeof UsuariosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/antecipacoes': typeof AntecipacoesRoute
+  '/atendimento': typeof AtendimentoRoute
   '/atividade': typeof AtividadeRoute
+  '/cadastro-conta': typeof CadastroContaRoute
   '/cadastros': typeof CadastrosRoute
+  '/chat': typeof ChatRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/integracoes': typeof IntegracoesRoute
   '/recebiveis': typeof RecebiveisRoute
+  '/usuarios': typeof UsuariosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/antecipacoes': typeof AntecipacoesRoute
+  '/atendimento': typeof AtendimentoRoute
   '/atividade': typeof AtividadeRoute
+  '/cadastro-conta': typeof CadastroContaRoute
   '/cadastros': typeof CadastrosRoute
+  '/chat': typeof ChatRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/integracoes': typeof IntegracoesRoute
   '/recebiveis': typeof RecebiveisRoute
+  '/usuarios': typeof UsuariosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/antecipacoes'
+    | '/atendimento'
     | '/atividade'
+    | '/cadastro-conta'
     | '/cadastros'
+    | '/chat'
     | '/configuracoes'
     | '/integracoes'
     | '/recebiveis'
+    | '/usuarios'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/antecipacoes'
+    | '/atendimento'
     | '/atividade'
+    | '/cadastro-conta'
     | '/cadastros'
+    | '/chat'
     | '/configuracoes'
     | '/integracoes'
     | '/recebiveis'
+    | '/usuarios'
   id:
     | '__root__'
     | '/'
     | '/antecipacoes'
+    | '/atendimento'
     | '/atividade'
+    | '/cadastro-conta'
     | '/cadastros'
+    | '/chat'
     | '/configuracoes'
     | '/integracoes'
     | '/recebiveis'
+    | '/usuarios'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AntecipacoesRoute: typeof AntecipacoesRoute
+  AtendimentoRoute: typeof AtendimentoRoute
   AtividadeRoute: typeof AtividadeRoute
+  CadastroContaRoute: typeof CadastroContaRoute
   CadastrosRoute: typeof CadastrosRoute
+  ChatRoute: typeof ChatRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
   IntegracoesRoute: typeof IntegracoesRoute
   RecebiveisRoute: typeof RecebiveisRoute
+  UsuariosRoute: typeof UsuariosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -137,6 +189,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AntecipacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atendimento': {
+      id: '/atendimento'
+      path: '/atendimento'
+      fullPath: '/atendimento'
+      preLoaderRoute: typeof AtendimentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/atividade': {
       id: '/atividade'
       path: '/atividade'
@@ -144,11 +203,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AtividadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cadastro-conta': {
+      id: '/cadastro-conta'
+      path: '/cadastro-conta'
+      fullPath: '/cadastro-conta'
+      preLoaderRoute: typeof CadastroContaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cadastros': {
       id: '/cadastros'
       path: '/cadastros'
       fullPath: '/cadastros'
       preLoaderRoute: typeof CadastrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/configuracoes': {
@@ -172,17 +245,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecebiveisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/usuarios': {
+      id: '/usuarios'
+      path: '/usuarios'
+      fullPath: '/usuarios'
+      preLoaderRoute: typeof UsuariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AntecipacoesRoute: AntecipacoesRoute,
+  AtendimentoRoute: AtendimentoRoute,
   AtividadeRoute: AtividadeRoute,
+  CadastroContaRoute: CadastroContaRoute,
   CadastrosRoute: CadastrosRoute,
+  ChatRoute: ChatRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
   IntegracoesRoute: IntegracoesRoute,
   RecebiveisRoute: RecebiveisRoute,
+  UsuariosRoute: UsuariosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
